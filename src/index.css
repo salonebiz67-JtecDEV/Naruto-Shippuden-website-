@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-sv-bg: #090A0E;
+  --color-sv-surface: #111219;
+  --color-sv-card: #171923;
+  --color-sv-card-hover: #1E212E;
+  --color-sv-border: #252836;
+  --color-sv-orange: #F47721;
+  --color-sv-orange-hover: #FF8A3D;
+  --color-sv-crimson: #A91D2B;
+  --color-sv-crimson-hover: #C62839;
+  --color-sv-text: #F4F4F6;
+  --color-sv-muted: #989AA6;
+
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-sv-bg);
+    color: var(--color-sv-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-sv-bg);
+    color: var(--color-sv-text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.chakra-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes chakra-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes chakra-spin-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes ember-drift {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.4; }
+  100% { transform: translateY(-90px) translateX(18px) scale(0.4); opacity: 0; }
+}
+
+@keyframes ken-burns-slow {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@keyframes subtle-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.012); }
+}
+
+.animate-chakra-spin {
+  animation: chakra-spin 2.4s linear infinite;
+}
+
+.animate-chakra-spin-reverse {
+  animation: chakra-spin-reverse 3.6s linear infinite;
+}
+
+.animate-ken-burns {
+  animation: ken-burns-slow 24s ease-in-out infinite;
+}
+
+.animate-subtle-breathe {
+  animation: subtle-breathe 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chakra-spin,
+  .animate-chakra-spin-reverse,
+  .animate-ken-burns,
+  .animate-subtle-breathe {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.reduced-motion .animate-chakra-spin,
+.reduced-motion .animate-chakra-spin-reverse,
+.reduced-motion .animate-ken-burns,
+.reduced-motion .animate-subtle-breathe {
+  animation: none !important;
+}

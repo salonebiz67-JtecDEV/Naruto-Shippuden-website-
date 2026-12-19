@@ -1,0 +1,6 @@
+{
+  "name": "SHINOBIVERSE",
+  "description": "Mobile-first cinematic 3D Naruto fan universe, interactive shinobi encyclopedia, live anime news center, and worldwide community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
